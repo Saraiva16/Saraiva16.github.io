@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateus Saraiva — Desenvolvedor Fullstack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --line: #262d38;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --java: #f89820;
+    --ts: #3fa7ff;
+    --accent: #7ee787;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+  a { color: inherit; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 6vw; background: rgba(13,17,23,.85); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .logo { font-family: var(--mono); font-weight: 600; }
+  nav .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; gap: 1.5rem; font-size: .9rem; }
+  nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  section { padding: 6rem 6vw; max-width: 1200px; margin: 0 auto; }
+  .label { font-family: var(--mono); color: var(--accent); font-size: .85rem; margin-bottom: .5rem; }
+  h2 { font-size: 2.2rem; margin-bottom: 2rem; }
+
+  /* HERO */
+  #inicio { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; min-height: 88vh; }
+  #inicio h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; }
+  #inicio h1 .java { color: var(--java); }
+  #inicio h1 .ts { color: var(--ts); }
+  #inicio p.sub { color: var(--muted); margin: 1.2rem 0 2rem; max-width: 34rem; }
+  .btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: .75rem 1.4rem; border-radius: 6px; font-weight: 500; text-decoration: none;
+    border: 1px solid var(--line); transition: transform .15s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+
+  .terminal { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-family: var(--mono); font-size: .88rem; }
+  .terminal .bar { display: flex; gap: 6px; padding: .7rem 1rem; border-bottom: 1px solid var(--line); }
+  .terminal .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a414b; }
+  .terminal .bar i:nth-child(1) { background: #ff5f56; }
+  .terminal .bar i:nth-child(2) { background: #ffbd2e; }
+  .terminal .bar i:nth-child(3) { background: #27c93f; }
+  .terminal pre { padding: 1.2rem; min-height: 260px; white-space: pre-wrap; }
+  .terminal .k { color: var(--accent); }
+  .terminal .s { color: var(--java); }
+  .cursor { display: inline-block; width: 8px; background: var(--text); animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* NÚMEROS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; }
+  .stat b { font-size: 2.2rem; display: block; font-family: var(--mono); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* SKILLS */
+  .hint { color: var(--muted); margin: -1.2rem 0 1.5rem; font-size: .95rem; }
+  .skill-groups { display: grid; gap: 1.2rem; }
+  .group h3 { font-family: var(--mono); font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .6rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip {
+    font-family: var(--mono); font-size: .85rem; padding: .45rem .9rem; border-radius: 999px;
+    background: var(--panel); border: 1px solid var(--line); color: var(--text); cursor: pointer;
+    transition: all .2s;
+  }
+  .chip:hover { border-color: var(--muted); }
+  .chip.active { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; margin-top: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+  .job {
+    position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 1.4rem 1.6rem; margin-bottom: 1.2rem; transition: opacity .3s, border-color .3s, transform .3s;
+    cursor: pointer;
+  }
+  .job::before { content: ''; position: absolute; left: calc(-2rem + 1px); top: 1.7rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+  .job.dim { opacity: .25; }
+  .job.hit { border-color: var(--accent); transform: translateX(6px); }
+  .job.hit::before { border-color: var(--accent); background: var(--accent); }
+  .job header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+  .job h4 { font-size: 1.15rem; }
+  .job .co { color: var(--accent); font-weight: 500; }
+  .job .date { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+  .job .details { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .job.open .details { max-height: 400px; }
+  .job .details p { color: var(--muted); margin-top: .8rem; }
+  .job .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+  .job .tags span { font-family: var(--mono); font-size: .75rem; padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+  .job .toggle { font-family: var(--mono); font-size: .75rem; color: var(--muted); margin-top: .5rem; }
+
+  /* PROJETOS */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; }
+  .project {
+    background: var(--panel); border: 1px dashed var(--line); border-radius: 10px; padding: 1.5rem;
+    min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .project h4 { margin-bottom: .4rem; }
+  .project p { color: var(--muted); font-size: .92rem; }
+  .project .tags { font-family: var(--mono); font-size: .75rem; color: var(--ts); margin-top: 1rem; }
+  .project { text-decoration: none; border-style: solid; transition: opacity .3s, border-color .3s, transform .2s; }
+  .project:hover { transform: translateY(-4px); border-color: var(--muted); }
+  .project.dim { opacity: .25; }
+  .project.hit { border-color: var(--accent); }
+  .project .gh { display: block; margin-top: .6rem; color: var(--accent); }
+  .status { font-family: var(--mono); font-size: .7rem; color: var(--java); }
+  .status.done { color: var(--accent); }
+
+  /* CONTATO */
+  #contato .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 3rem; text-align: center; }
+  #contato p { color: var(--muted); max-width: 32rem; margin: 0 auto 2rem; }
+  .contacts { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .toast { margin-top: 1rem; font-family: var(--mono); font-size: .85rem; color: var(--accent); height: 1.2rem; }
+
+  footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2rem; font-family: var(--mono); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 800px) {
+    #inicio { grid-template-columns: 1fr; padding-top: 3rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">mateus<span>.dev</span></div>
+  <ul>
+    <li><a href="#sobre">sobre</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projetos">projetos</a></li>
+    <li><a href="#contato">contato</a></li>
+  </ul>
+</nav>
+
+<!-- 1. HERO -->
+<section id="inicio">
+  <div>
+    <div class="label">// olá, eu sou</div>
+    <h1>Mateus Saraiva.<br>Fullstack <span class="java">Java</span> + <span class="ts">TypeScript</span>.</h1>
+    <p class="sub">Engenheiro de Software e Coordenador Técnico. Lidero times de frontend e construo backends de alta complexidade para ERP/CRM, com microsserviços, Spring Boot e Angular/React.</p>
+    <div class="btns">
+      <a href="#contato" class="btn primary">Fale comigo</a>
+      <a href="#skills" class="btn">Ver habilidades</a>
+    </div>
+  </div>
+  <div class="terminal">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <pre id="term"></pre>
+  </div>
+</section>
+
+<!-- 2. NÚMEROS -->
+<section id="sobre" class="reveal">
+  <div class="label">// em números</div>
+  <h2>Sobre mim</h2>
+  <div class="stats">
+    <div class="stat"><b data-count="4">0</b><span>anos de experiência</span></div>
+    <div class="stat"><b data-count="5">0</b><span>empresas / posições</span></div>
+    <div class="stat"><b data-count="30" data-suffix="%">0</b><span>de tempo economizado com automação</span></div>
+    <div class="stat"><b data-count="3">0</b><span>idiomas (PT · EN · ES)</span></div>
+  </div>
+</section>
+
+<!-- 3. SKILLS + TIMELINE (interativo) -->
+<section id="skills" class="reveal">
+  <div class="label">// stack</div>
+  <h2>Habilidades & Experiência</h2>
+  <p class="hint">Clique numa tecnologia para ver onde eu a usei. Clique numa experiência para ver detalhes.</p>
+
+  <div class="skill-groups" id="skillGroups"></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- 4. PROJETOS -->
+<section id="projetos" class="reveal">
+  <div class="label">// portfólio</div>
+  <h2>Projetos</h2>
+  <p class="hint">Os filtros de tecnologia acima também destacam os projetos.</p>
+  <div class="projects" id="projects"></div>
+</section>
+
+<!-- 5. CONTATO -->
+<section id="contato" class="reveal">
+  <div class="box">
+    <div class="label">// vamos conversar</div>
+    <h2>Contato</h2>
+    <p>Aberto a novas oportunidades como Desenvolvedor Fullstack ou Tech Lead.</p>
+    <div class="contacts">
+      <button class="btn primary" id="copyEmail" style="cursor:pointer;font:inherit">Copiar e-mail</button>
+      <a class="btn" href="https://www.linkedin.com/in/mateus-saraiva-silva/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Saraiva16" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="curriculo.pdf" download>Baixar currículo</a>
+    </div>
+    <div class="toast" id="toast"></div>
+  </div>
+</section>
+
+<footer>feito por Mateus Saraiva · 2026</footer>
+
+<script>
+  // ---------- DADOS (vindos do currículo) ----------
+  const EMAIL = 'saraivs.mateus@gmail.com';
+
+  const skills = {
+    'Backend':     ['Java', 'Spring Boot', 'C# / .NET', 'PHP', 'Python'],
+    'Frontend':    ['TypeScript', 'Angular', 'React', 'JavaScript', 'HTML/CSS'],
+    'Dados':       ['PostgreSQL', 'MySQL', 'XML'],
+    'Arquitetura': ['Microsserviços', 'REST APIs', 'Docker', 'CI/CD', 'Git', 'Testes'],
+    'IA & Integrações': ['IA generativa', 'WhatsApp'],
+    'Liderança':   ['Gestão de equipe', 'Code Review', 'Scrum', 'Kanban']
+  };
+
+  const projects = [
+    { name: 'StorePriceTrack', url: 'https://github.com/Saraiva16/StorePriceTrack', status: 'em desenvolvimento',
+      desc: 'Monitora meus gastos em supermercados e minhas finanças. Lê a foto da nota fiscal com IA (Gemini), extrai os itens e gera relatórios: histórico de preços, comparação entre mercados e melhor dia para comprar.',
+      tags: ['Java', 'Spring Boot', 'MySQL', 'IA generativa', 'REST APIs', 'Docker', 'Testes', 'Git'] },
+    { name: 'PizzariaMia', url: 'https://github.com/Saraiva16/PizzariaMia', status: '',
+      desc: 'Sistema para pizzaria em que o cliente faz o pedido pelo site, telefone ou WhatsApp, e a pizzaria gerencia tudo num só lugar.',
+      tags: ['React', 'TypeScript', 'C# / .NET', 'PostgreSQL', 'WhatsApp', 'REST APIs', 'Git'] },
+    { name: 'F.R.I.D.A.Y', url: 'https://github.com/Saraiva16/F.R.I.D.A.Y', status: 'em andamento',
+      desc: 'Minha assistente pessoal com IA, inspirada na Sexta-Feira do Homem de Ferro. Projeto mais recente, em construção.',
+      tags: ['IA generativa'] }
+  ];
+
+  const jobs = [
+    { role: 'Desenvolvedor Fullstack Pleno', co: 'Grupo SV', date: '07/2026 — atual',
+      desc: 'Lidero a equipe de frontend e atuo no backend de soluções ERP/CRM. Direcionamento técnico, gestão de demandas, governança arquitetural e revisão de código.',
+      tags: ['Java', 'Spring Boot', 'TypeScript', 'Angular', 'HTML/CSS', 'Microsserviços', 'REST APIs', 'Docker', 'CI/CD', 'Git', 'Gestão de equipe', 'Code Review', 'Scrum', 'Kanban'] },
+    { role: 'Desenvolvedor Fullstack Pleno', co: '7comm', date: '04/2026 — 07/2026',
+      desc: 'Reestruturação de software para o setor automotivo: padrões de arquitetura, microsserviços/APIs e telas responsivas a partir do Figma.',
+      tags: ['Java', 'Spring Boot', 'TypeScript', 'React', 'HTML/CSS', 'Microsserviços', 'REST APIs', 'Git', 'Code Review', 'Scrum', 'Kanban'] },
+    { role: 'Desenvolvedor Frontend Pleno', co: 'Grupo SV', date: '05/2025 — 04/2026',
+      desc: 'Interfaces a partir do Figma, integração com APIs REST, otimização de performance e refatoração de fluxos críticos.',
+      tags: ['TypeScript', 'Angular', 'React', 'JavaScript', 'HTML/CSS', 'Java', 'Spring Boot', 'PostgreSQL', 'MySQL', 'Docker', 'Microsserviços', 'Git', 'Code Review', 'Scrum', 'Kanban'] },
+    { role: 'Desenvolvedor Backend Júnior', co: 'Tikinet', date: '08/2022 — 05/2025',
+      desc: 'Conversão e estruturação de dados em larga escala para editoração científica. Pipelines automatizados com 30% de ganho de tempo.',
+      tags: ['PHP', 'Python', 'JavaScript', 'React', 'HTML/CSS', 'PostgreSQL', 'XML', 'Scrum'] },
+    { role: 'Analista e Dev Backend Júnior', co: 'Barilog', date: '02/2022 — 08/2022',
+      desc: 'Sustentação de WMS para e-commerce: conciliação de dados via MySQL, auditoria de integrações por logs/XML e suporte sob SLA.',
+      tags: ['MySQL', 'XML', 'JavaScript'] }
+  ];
+
+  // ---------- RENDER SKILLS ----------
+  const groupsEl = document.getElementById('skillGroups');
+  for (const [group, list] of Object.entries(skills)) {
+    groupsEl.insertAdjacentHTML('beforeend', `
+      <div class="group"><h3>${group}</h3>
+        <div class="chips">${list.map(s => `<button class="chip" data-skill="${s}">${s}</button>`).join('')}</div>
+      </div>`);
+  }
+
+  // ---------- RENDER TIMELINE ----------
+  const tl = document.getElementById('timeline');
+  jobs.forEach(j => {
+    tl.insertAdjacentHTML('beforeend', `
+      <article class="job" data-tags="${j.tags.join('|')}">
+        <header><div><h4>${j.role}</h4><div class="co">${j.co}</div></div><div class="date">${j.date}</div></header>
+        <div class="details"><p>${j.desc}</p><div class="tags">${j.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
+        <div class="toggle">+ detalhes</div>
+      </article>`);
+  });
+
+  // ---------- RENDER PROJETOS ----------
+  document.getElementById('projects').innerHTML = projects.map(p => `
+    <a class="project" href="${p.url}" target="_blank" rel="noopener" data-tags="${p.tags.join('|')}">
+      <div>${p.status ? `<span class="status">● ${p.status}</span>` : ''}<h4>${p.name}</h4><p>${p.desc}</p></div>
+      <div class="tags">${p.tags.join(' · ')}<span class="gh">ver no GitHub →</span></div>
+    </a>`).join('');
+
+  // filtro por skill
+  let activeSkill = null;
+  groupsEl.addEventListener('click', e => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    const skill = chip.dataset.skill;
+    activeSkill = activeSkill === skill ? null : skill;
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.skill === activeSkill));
+    document.querySelectorAll('.job, .project').forEach(job => {
+      const has = job.dataset.tags.split('|').includes(activeSkill);
+      job.classList.toggle('hit', !!activeSkill && has);
+      job.classList.toggle('dim', !!activeSkill && !has);
+    });
+  });
+
+  // expandir experiência
+  tl.addEventListener('click', e => {
+    const job = e.target.closest('.job');
+    if (!job) return;
+    job.classList.toggle('open');
+    job.querySelector('.toggle').textContent = job.classList.contains('open') ? '− fechar' : '+ detalhes';
+  });
+
+  // ---------- TERMINAL DIGITANDO ----------
+  const lines = [
+    ['k', '$ '], ['', 'whoami\n'],
+    ['', 'mateus-saraiva — fullstack developer\n\n'],
+    ['k', '$ '], ['', 'cat stack.json\n'],
+    ['', '{\n  "backend":  ['], ['s', '"Java 25", "Spring Boot 4"'], ['', '],\n'],
+    ['', '  "frontend": ['], ['s', '"Angular 19", "React 19"'], ['', '],\n'],
+    ['', '  "infra":    ['], ['s', '"Docker", "CI/CD"'], ['', '],\n'],
+    ['', '  "role":     '], ['s', '"Tech Lead Frontend"'], ['', '\n}\n\n'],
+    ['k', '$ '], ['', 'status\n'],
+    ['k', '✔ disponível para novas oportunidades\n']
+  ];
+  const term = document.getElementById('term');
+  (async () => {
+    for (const [cls, text] of lines) {
+      const span = document.createElement('span');
+      if (cls) span.className = cls;
+      term.appendChild(span);
+      for (const ch of text) { span.textContent += ch; await new Promise(r => setTimeout(r, 18)); }
+    }
+    term.insertAdjacentHTML('beforeend', '<span class="cursor">&nbsp;</span>');
+  })();
+
+  // ---------- CONTADORES + REVEAL AO ROLAR ----------
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('visible');
+      en.target.querySelectorAll('[data-count]').forEach(el => {
+        const end = +el.dataset.count, suf = el.dataset.suffix || '';
+        let n = 0; const step = Math.max(1, Math.ceil(end / 30));
+        const t = setInterval(() => { n = Math.min(end, n + step); el.textContent = n + suf; if (n === end) clearInterval(t); }, 30);
+      });
+      io.unobserve(en.target);
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---------- COPIAR E-MAIL ----------
+  document.getElementById('copyEmail').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(EMAIL); document.getElementById('toast').textContent = '✔ e-mail copiado: ' + EMAIL; }
+    catch { document.getElementById('toast').textContent = EMAIL; }
+  });
+</script>
+</body>
+</html>
